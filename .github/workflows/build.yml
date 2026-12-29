@@ -1,0 +1,17 @@
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: unzip moremobs-neoforge-26.1.2.zip -d mod
+      - run: cd mod && sh gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moremobs-jar
+          path: mod/build/libs/*.jar
